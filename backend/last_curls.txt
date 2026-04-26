@@ -1,0 +1,391 @@
+Login:
+
+curl -X POST "http://172.25.160.1:8000/login" \
+-H "Content-Type: application/json" \
+-d '{
+  "username": "admin",
+  "password": "admin123"
+}'
+
+
+User:
+# Crear usuario
+curl -X POST "http://172.25.160.1:8000/usuarios?user_cod_usuario=USR_ADMIN" \
+-H "Content-Type: application/json" \
+-d '{
+  "cod_usuario": "atik70525386",
+  "username": "atiksante",
+  "password_hash": "atiksante",
+  "rol": "admin"
+}'
+
+# Actualizar usuario
+curl -X PUT "http://172.25.160.1:8000/usuarios/user_test_001?user_cod_usuario=USR_ADMIN" \
+-H "Content-Type: application/json" \
+-d '{
+  "username": "atiksantellan",
+  "password_hash": "atiksante",
+  "rol": "admin",
+  "estado": "activo"
+}'
+
+# Eliminar usuario
+curl -X DELETE "http://172.25.160.1:8000/usuarios/user_test_001?user_cod_usuario=USR_ADMIN"
+
+# Paises
+
+curl http://172.25.160.1:8000/paises
+
+curl -X POST "http://172.25.160.1:8000/paises" \
+-H "Content-Type: application/json" \
+-d '{
+  "cod_pais": "EC",
+  "nombre_pais": "Ecuador",
+  "idioma": "Español",
+  "continente": "América",
+  "contacto_pais": "contacto@ecuador.gob.ec",
+  "user_cod_usuario": "USR_ADMIN"
+}'
+
+curl -X PUT "http://172.25.160.1:8000/paises/EC?user_cod_usuario=USR_ADMIN" \
+-H "Content-Type: application/json" \
+-d '{
+  "nombre_pais": "Ecuador Actualizado",
+  "idioma": "Español",
+  "continente": "América",
+  "contacto_pais": "nuevo@ecuador.gob.ec"
+}'
+
+curl -X DELETE "http://172.25.160.1:8000/paises/EC?user_cod_usuario=USR_ADMIN"
+
+# Ciudades
+
+curl http://172.25.160.1:8000/ciudades
+
+curl -X POST "http://172.25.160.1:8000/ciudades" \
+-H "Content-Type: application/json" \
+-d '{
+  "cod_ciudad": "UIO",
+  "nombre_ciudad": "Quito",
+  "pais_cod_pais": "EC",
+  "user_cod_usuario": "USR_ADMIN"
+}'
+
+curl -X PUT "http://172.25.160.1:8000/ciudades/UIO?user_cod_usuario=USR_ADMIN" \
+-H "Content-Type: application/json" \
+-d '{
+  "nombre_ciudad": "Quito Actualizado",
+  "pais_cod_pais": "EC"
+}'
+
+curl -X DELETE "http://172.25.160.1:8000/ciudades/UIO?user_cod_usuario=USR_ADMIN"
+
+
+# Premios
+
+curl http://172.25.160.1:8000/premios
+
+# Crear premio
+curl -X POST "http://172.25.160.1:8000/premios" \
+-H "Content-Type: application/json" \
+-d '{
+  "cod_premio": 1,
+  "nombre_premio": "Medalla de Oro",
+  "descripcion": "Primer lugar",
+  "user_cod_usuario": "USR_ADMIN"
+}'
+
+# Actualizar premio
+curl -X PUT "http://172.25.160.1:8000/premios/1" \
+-H "Content-Type: application/json" \
+-d '{
+  "nombre_premio": "Medalla de Oro",
+  "descripcion": "Máximo reconocimiento",
+  "user_cod_usuario": "USR_ADMIN"
+}'
+
+# Eliminar premio
+curl -X DELETE "http://172.25.160.1:8000/premios/1?user_cod_usuario=USR_ADMIN"
+
+# Temas
+
+curl http://172.25.160.1:8000/temas
+
+# Crear tema
+curl -X POST "http://172.25.160.1:8000/temas" \
+-H "Content-Type: application/json" \
+-d '{
+  "id_tema": "ALG",
+  "nombre_tema": "Álgebra",
+  "user_cod_usuario": "USR_ADMIN"
+}'
+
+# Actualizar tema
+curl -X PUT "http://172.25.160.1:8000/temas/ALG?user_cod_usuario=USR_ADMIN" \
+-H "Content-Type: application/json" \
+-d '{
+  "nombre_tema": "Álgebra Avanzada"
+}'
+
+# Eliminar tema
+curl -X DELETE "http://172.25.160.1:8000/temas/ALG?user_cod_usuario=USR_ADMIN"
+
+# Jefes de Delegación
+
+curl http://172.25.160.1:8000/jefes-delegacion
+
+# Crear jefe de delegación
+curl -X POST "http://172.25.160.1:8000/jefes-delegacion" \
+-H "Content-Type: application/json" \
+-d '{
+  "cod_jefe": "J001",
+  "nombre_jefe": "Maria",
+  "apellido_jefe": "Paredes",
+  "pais_cod_pais": "EC",
+  "user_cod_usuario": "USR_ADMIN"
+}'
+
+# Actualizar jefe de delegación
+curl -X PUT "http://172.25.160.1:8000/jefes-delegacion/J001?user_cod_usuario=USR_ADMIN" \
+-H "Content-Type: application/json" \
+-d '{
+  "nombre_jefe": "Maria",
+  "apellido_jefe": "Paredes Actualizada",
+  "pais_cod_pais": "EC"
+}'
+
+# Eliminar jefe de delegación
+curl -X DELETE "http://172.25.160.1:8000/jefes-delegacion/J001?user_cod_usuario=USR_ADMIN"
+
+# Tutores
+
+curl http://172.25.160.1:8000/tutores
+
+# Crear tutor
+curl -X POST "http://172.25.160.1:8000/tutores" \
+-H "Content-Type: application/json" \
+-d '{
+  "cod_tutor": "T001",
+  "nombre_tutor": "Juan",
+  "apellido_tutor": "Perez",
+  "pais_cod_pais": "EC",
+  "user_cod_usuario": "USR_ADMIN"
+}'
+
+# Actualizar tutor
+curl -X PUT "http://172.25.160.1:8000/tutores/T001?user_cod_usuario=USR_ADMIN" \
+-H "Content-Type: application/json" \
+-d '{
+  "nombre_tutor": "Juan",
+  "apellido_tutor": "Perez Actualizado",
+  "pais_cod_pais": "EC"
+}'
+
+# Eliminar tutor
+curl -X DELETE "http://172.25.160.1:8000/tutores/T001?user_cod_usuario=USR_ADMIN"
+
+
+# Problemas
+
+curl http://172.25.160.1:8000/problemas
+
+# Crear problema
+curl -X POST "http://172.25.160.1:8000/problemas" \
+-H "Content-Type: application/json" \
+-d '{
+  "cod_problema": "PRB001",
+  "enunciado": "Demostrar que todo número primo mayor que 2 es impar",
+  "num_problema": 1,
+  "dia": 1,
+  "tutor_cod_autor": "T001",
+  "edicion_cod_edicion": "ED2026",
+  "tema_id_tema": "ALG",
+  "user_cod_usuario": "USR_ADMIN"
+}'
+
+# Actualizar problema
+curl -X PUT "http://172.25.160.1:8000/problemas/PRB001?user_cod_usuario=USR_ADMIN" \
+-H "Content-Type: application/json" \
+-d '{
+  "enunciado": "Demostrar que todo número primo mayor que 2 es impar (versión actualizada)",
+  "num_problema": 1,
+  "dia": 1,
+  "tutor_cod_autor": "T001",
+  "edicion_cod_edicion": "ED2026",
+  "tema_id_tema": "ALG"
+}'
+
+# Eliminar problema
+curl -X DELETE "http://172.25.160.1:8000/problemas/PRB001?user_cod_usuario=USR_ADMIN"
+
+# Soluciones
+
+curl http://172.25.160.1:8000/soluciones
+
+# Crear solución
+curl -X POST "http://172.25.160.1:8000/soluciones" \
+-H "Content-Type: application/json" \
+-d '{
+  "cod_solucion": "SOL001",
+  "solucion": "Sea p un número primo mayor que 2. Si fuera par, sería divisible por 2, lo cual contradice que sea primo. Por lo tanto, es impar.",
+  "tutor_cod_tutor": "T001",
+  "problema_cod_problema": "PRB001",
+  "user_cod_usuario": "USR_ADMIN"
+}'
+
+# Actualizar solución
+curl -X PUT "http://172.25.160.1:8000/soluciones/SOL001?user_cod_usuario=USR_ADMIN" \
+-H "Content-Type: application/json" \
+-d '{
+  "solucion": "Sea p > 2 primo. Si p fuera par, entonces p = 2, contradicción. Por tanto, p es impar.",
+  "tutor_cod_tutor": "T001",
+  "problema_cod_problema": "PRB001"
+}'
+
+# Eliminar solución
+curl -X DELETE "http://172.25.160.1:8000/soluciones/SOL001?user_cod_usuario=USR_ADMIN"
+
+# Ediciones
+
+curl http://172.25.160.1:8000/ediciones
+
+# Crear edición
+curl -X POST "http://172.25.160.1:8000/ediciones" \
+-H "Content-Type: application/json" \
+-d '{
+  "cod_edicion": "ED2026",
+  "anio": 2026,
+  "fecha_inicio": "2026-07-10",
+  "fecha_fin": "2026-07-20",
+  "contacto_edicion": "contacto@olimpiada2026.org",
+  "pais_cod_anfitrion": "EC",
+  "ciudad_cod_anfitrion": "UIO",
+  "user_cod_usuario": "USR_ADMIN"
+}'
+
+# Actualizar edición
+curl -X PUT "http://172.25.160.1:8000/ediciones/ED2026?user_cod_usuario=USR_ADMIN" \
+-H "Content-Type: application/json" \
+-d '{
+  "anio": 2026,
+  "fecha_inicio": "2026-07-12",
+  "fecha_fin": "2026-07-22",
+  "contacto_edicion": "nuevo@olimpiada2026.org",
+  "pais_cod_anfitrion": "EC",
+  "ciudad_cod_anfitrion": "UIO"
+}'
+
+# Eliminar edición
+curl -X DELETE "http://172.25.160.1:8000/ediciones/ED2026?user_cod_usuario=USR_ADMIN"
+
+# Participantes
+
+curl http://172.25.160.1:8000/participantes
+
+# Crear participante
+curl -X POST "http://172.25.160.1:8000/participantes" \
+-H "Content-Type: application/json" \
+-d '{
+  "cod_participante": "P001",
+  "nombre_participante": "Luis",
+  "apellido_participante": "Gomez",
+  "pais_cod_pais": "EC",
+  "escuela_cod_escuela": "ESC001",
+  "user_cod_usuario": "USR_ADMIN"
+}'
+
+# Actualizar participante
+curl -X PUT "http://172.25.160.1:8000/participantes/P001?user_cod_usuario=USR_ADMIN" \
+-H "Content-Type: application/json" \
+-d '{
+  "nombre_participante": "Luis",
+  "apellido_participante": "Gomez Actualizado",
+  "pais_cod_pais": "EC",
+  "escuela_cod_escuela": "ESC001"
+}'
+
+# Eliminar participante
+curl -X DELETE "http://172.25.160.1:8000/participantes/P001?user_cod_usuario=USR_ADMIN"
+
+# Participaciones
+
+curl http://172.25.160.1:8000/participaciones
+
+# Crear participación
+curl -X POST "http://172.25.160.1:8000/participaciones" \
+-H "Content-Type: application/json" \
+-d '{
+  "participante_cod_participante": "P001",
+  "delegacion_pais_cod_pais": "EC",
+  "delegacion_edicion_cod_edicion": "ED2026",
+  "fecha_registro": "2026-07-01",
+  "status_registro": "activo",
+  "premio_cod_premio": 1,
+  "user_cod_usuario": "USR_ADMIN"
+}'
+
+# Actualizar participación
+curl -X PUT "http://172.25.160.1:8000/participaciones/P001/EC/ED2026?user_cod_usuario=USR_ADMIN" \
+-H "Content-Type: application/json" \
+-d '{
+  "fecha_registro": "2026-07-02",
+  "status_registro": "actualizado",
+  "premio_cod_premio": 2
+}'
+
+# Eliminar participación
+curl -X DELETE "http://172.25.160.1:8000/participaciones/P001/EC/ED2026?user_cod_usuario=USR_ADMIN"
+
+# Delegaciones
+
+curl http://172.25.160.1:8000/delegaciones
+
+# Crear delegación
+curl -X POST "http://172.25.160.1:8000/delegaciones" \
+-H "Content-Type: application/json" \
+-d '{
+  "pais_cod_pais": "EC",
+  "edicion_cod_edicion": "ED2026",
+  "tutor_cod_tutor": "T001",
+  "jefeDelegacion_cod_jefe": "J001",
+  "user_cod_usuario": "USR_ADMIN"
+}'
+
+# Actualizar delegación
+curl -X PUT "http://172.25.160.1:8000/delegaciones/EC/ED2026?user_cod_usuario=USR_ADMIN" \
+-H "Content-Type: application/json" \
+-d '{
+  "tutor_cod_tutor": "T001",
+  "jefeDelegacion_cod_jefe": "J001"
+}'
+
+# Eliminar delegación
+curl -X DELETE "http://172.25.160.1:8000/delegaciones/EC/ED2026?user_cod_usuario=USR_ADMIN"
+
+# Puntajes
+
+curl http://172.25.160.1:8000/puntajes
+
+# Crear puntaje
+curl -X POST "http://172.25.160.1:8000/puntajes" \
+-H "Content-Type: application/json" \
+-d '{
+  "participacion_participante_cod_participante": "P001",
+  "participacion_delegacion_pais_cod_pais": "EC",
+  "participacion_delegacion_edicion_cod_edicion": "ED2026",
+  "problema_cod_problema": "PRB001",
+  "puntaje": 7.5,
+  "tutor_cod_revisor": "T001",
+  "user_cod_usuario": "USR_ADMIN"
+}'
+
+# Actualizar puntaje
+curl -X PUT "http://172.25.160.1:8000/puntajes/P001/EC/ED2026/PRB001?user_cod_usuario=USR_ADMIN" \
+-H "Content-Type: application/json" \
+-d '{
+  "puntaje": 9.0,
+  "tutor_cod_revisor": "T001"
+}'
+
+# Eliminar puntaje
+curl -X DELETE "http://172.25.160.1:8000/puntajes/P001/EC/ED2026/PRB001?user_cod_usuario=USR_ADMIN"
