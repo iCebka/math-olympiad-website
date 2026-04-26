@@ -50,6 +50,7 @@ TABLES = {
             "problema_cod_problema"
         )
     ),
+    "vista_participantes_edicion": ("vista_participantes_edicion", "cod_participante"),
 }
 
 
@@ -1350,3 +1351,163 @@ def login(data: LoginRequest):
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+    
+
+
+# =================
+# Reportes - Vistas
+# =================
+
+# Partcipantes edicion
+
+@app.get("/reportes/participantes-edicion")
+def get_participantes_edicion():
+    return fetch_all("SELECT * FROM vista_participantes_edicion;")
+
+@app.get("/reportes/participantes-edicion/{cod_edicion}")
+def get_participantes_por_edicion(cod_edicion: str):
+    return fetch_all(
+        "SELECT * FROM vista_participantes_edicion WHERE cod_edicion = %s",
+        (cod_edicion,)
+    )
+
+
+# Puntajes participantes
+
+@app.get("/reportes/puntajes-participantes")
+def get_puntajes_participantes():
+    return fetch_all("SELECT * FROM vista_puntajes_participantes;")
+
+@app.get("/reportes/puntajes-participantes/edicion/{cod_edicion}")
+def get_puntajes_por_edicion(cod_edicion: str):
+    return fetch_all(
+        "SELECT * FROM vista_puntajes_participantes WHERE cod_edicion = %s",
+        (cod_edicion,)
+    )
+
+@app.get("/reportes/puntajes-participantes/participante/{cod_participante}")
+def get_puntajes_por_participante(cod_participante: str):
+    return fetch_all(
+        "SELECT * FROM vista_puntajes_participantes WHERE cod_participante = %s",
+        (cod_participante,)
+    )
+
+@app.get("/reportes/puntajes-participantes/problema/{cod_problema}")
+def get_puntajes_por_problema(cod_problema: str):
+    return fetch_all(
+        "SELECT * FROM vista_puntajes_participantes WHERE cod_problema = %s",
+        (cod_problema,)
+    )
+
+# Ranking edicion
+@app.get("/reportes/ranking-edicion")
+def get_ranking():
+    return fetch_all("SELECT * FROM vista_ranking_edicion;")
+
+@app.get("/reportes/ranking-edicion/{cod_edicion}")
+def get_ranking_edicion(cod_edicion: str):
+    return fetch_all(
+        "SELECT * FROM vista_ranking_edicion WHERE cod_edicion = %s ORDER BY posicion ASC",
+        (cod_edicion,)
+    )
+
+@app.get("/reportes/ranking-edicion/{cod_edicion}/top/{n}")
+def get_top_n(cod_edicion: str, n: int):
+    return fetch_all(
+        """
+        SELECT * 
+        FROM vista_ranking_edicion 
+        WHERE cod_edicion = %s 
+        ORDER BY posicion ASC 
+        LIMIT %s
+        """,
+        (cod_edicion, n)
+    )
+
+@app.get("/reportes/ranking-edicion/pais/{nombre_pais}")
+def get_ranking_por_pais(nombre_pais: str):
+    return fetch_all(
+        """
+        SELECT *
+        FROM vista_ranking_edicion
+        WHERE nombre_pais = %s
+        ORDER BY posicion ASC
+        """,
+        (nombre_pais,)
+    )
+
+# Problemas por tema
+
+@app.get("/reportes/problemas")
+def get_problemas():
+    return fetch_all("SELECT * FROM vista_problemas_tema_edicion;")
+
+@app.get("/reportes/problemas/{cod_edicion}")
+def get_problemas_edicion(cod_edicion: str):
+    return fetch_all(
+        "SELECT * FROM vista_problemas_tema_edicion WHERE cod_edicion = %s",
+        (cod_edicion,)
+    )
+
+@app.get("/reportes/problemas/tema/{tema}")
+def get_problemas_por_tema(tema: str):
+    return fetch_all(
+        "SELECT * FROM vista_problemas_tema_edicion WHERE nombre_tema = %s",
+        (tema,)
+    )
+
+# Delegaciones por pais
+@app.get("/reportes/delegaciones-pais")
+def get_delegaciones_pais():
+    return fetch_all("SELECT * FROM vista_delegaciones_pais;")
+
+@app.get("/reportes/delegaciones-pais/{cod_edicion}")
+def get_delegaciones_por_edicion(cod_edicion: str):
+    return fetch_all(
+        "SELECT * FROM vista_delegaciones_pais WHERE cod_edicion = %s",
+        (cod_edicion,)
+    )
+
+@app.get("/reportes/delegaciones-pais/pais/{cod_pais}")
+def get_delegacion_por_pais(cod_pais: str):
+    return fetch_all(
+        "SELECT * FROM vista_delegaciones_pais WHERE cod_pais = %s",
+        (cod_pais,)
+    )
+
+# Soluciones por problema
+@app.get("/reportes/soluciones")
+def get_soluciones():
+    return fetch_all("SELECT * FROM vista_soluciones_problema;")
+
+@app.get("/reportes/soluciones/{cod_problema}")
+def get_soluciones_problema(cod_problema: str):
+    return fetch_all(
+        "SELECT * FROM vista_soluciones_problema WHERE cod_problema = %s",
+        (cod_problema,)
+    )
+@app.get("/reportes/soluciones/edicion/{cod_edicion}")
+def get_soluciones_edicion(cod_edicion: str):
+    return fetch_all(
+        "SELECT * FROM vista_soluciones_problema WHERE cod_edicion = %s",
+        (cod_edicion,)
+    )
+
+# Premios edicion
+@app.get("/reportes/premios-edicion")
+def get_premios_edicion():
+    return fetch_all("SELECT * FROM vista_premios_edicion;")
+
+@app.get("/reportes/premios-edicion/{cod_edicion}")
+def get_premios_por_edicion(cod_edicion: str):
+    return fetch_all(
+        "SELECT * FROM vista_premios_edicion WHERE cod_edicion = %s",
+        (cod_edicion,)
+    )
+
+@app.get("/reportes/premios-edicion/premio/{nombre_premio}")
+def get_premios_por_tipo(nombre_premio: str):
+    return fetch_all(
+        "SELECT * FROM vista_premios_edicion WHERE nombre_premio = %s",
+        (nombre_premio,)
+    )
