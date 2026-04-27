@@ -23,4 +23,3 @@ math-olympiad-website
 
 `docs`: reporte, figuras e instrucciones de despliegue.
 
-

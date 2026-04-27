@@ -202,7 +202,8 @@ JOIN tutor
 
 -- ===========================================
 -- View: vista_delegaciones_pais
--- ===========================================CREATE OR REPLACE VIEW vista_delegaciones_pais AS
+-- ===========================================
+CREATE OR REPLACE VIEW vista_delegaciones_pais AS
 SELECT
     pais.cod_pais,
     pais.nombre_pais,

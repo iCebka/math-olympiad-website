@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from database import fetch_all, fetch_one, execute_query, call_procedure
 from models import *
 import hashlib
@@ -9,6 +10,12 @@ app = FastAPI(
     version="1.0.0"
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 TABLES = {
     "paises": ("pais", "cod_pais"),
