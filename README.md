@@ -226,9 +226,6 @@ GET /reportes/premios-edicion/{cod_edicion}
 
 - **Authentication:** `POST /login` returns a user ID, username, and role. The client stores these in SharedPreferences and sends `user_cod_usuario` for protected operations. The API checks the account and role associated with that client-supplied ID, without issuing a signed token or server session. Passwords use unsalted SHA-256. This mechanism needs replacement before deployment with real users.
 - **Local development configuration:** CORS permits all origins, environment files are tracked, and database routines assume a local definer account. Review these settings for any deployment.
-- **Tests:** there is no backend automated test suite. The Flutter widget test is the original counter template: it references `MyApp`, while the app defines `ImoApp`, and `flutter_test` is missing from dev dependencies. It must be updated before `flutter test` can serve as a meaningful check.
-- **Reproducibility:** Python dependencies are unpinned, the backend is duplicated, and there is no deployment or CI configuration. The setup steps above describe the source configuration; they do not establish an end-to-end tested release.
-
 ## Database resources
 
 - [Entity–relationship diagram](backend/database/der.png)
